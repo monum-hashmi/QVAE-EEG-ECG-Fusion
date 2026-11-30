@@ -1,0 +1,11 @@
+{
+  "script": "loso_signal_check_gpu.py",
+  "csv": "data/dreamer_features/dreamer_valence_paired_all.csv",
+  "seed": 42,
+  "device": "cuda",
+  "n_permutations": 100,
+  "n_bootstrap": 2000,
+  "model": "L2 logistic regression (Newton), equivalent to sklearn LogisticRegression(C=1.0, class_weight='balanced')",
+  "evaluation": "23-fold LOSO, trial-level (mean window prob)",
+  "n_trials_scored": 414
+}
