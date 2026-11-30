@@ -1,0 +1,16 @@
+{
+  "eeg_csv": "data/base_paper/emotions.csv",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_blocks": 5,
+  "epochs": 30,
+  "batch": 64,
+  "lr": 0.01,
+  "qubits": 6,
+  "layers": 8,
+  "encoding": "amplitude (PCA-64, L2-normalised)",
+  "selection": "best epoch on validation split only"
+}

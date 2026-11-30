@@ -1,0 +1,24 @@
+{
+  "eeg_csv": "data/base_paper/emotions.csv",
+  "ecg_csv": "data/base_paper/mitbih_train.csv",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_blocks": 5,
+  "classes": [
+    "NEGATIVE",
+    "NEUTRAL",
+    "POSITIVE"
+  ],
+  "pairing_seed": 42,
+  "row_order_check": {
+    "mean_label_run": 1.5382395382395382,
+    "expected_run_if_shuffled": 1.500021120439305,
+    "neighbour_corr": 0.06007754706260307,
+    "random_corr": 0.06098676520522207
+  }
+}
