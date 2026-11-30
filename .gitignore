@@ -19,4 +19,4 @@ data/DREAMER.mat
 *.log
 
 # Model checkpoints
-*.pth
+*.pthdata/dreamer_features_v2/
