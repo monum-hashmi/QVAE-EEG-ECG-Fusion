@@ -1,0 +1,19 @@
+{
+  "csv": "data/dreamer_features_v2/dreamer_v2_last60.csv",
+  "target": "valence",
+  "features": "eeg",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 80,
+  "jobs": 10,
+  "batch": 32,
+  "lr": 0.01,
+  "qubits": 6,
+  "layers": 8,
+  "val_subjects_per_fold": 3,
+  "input": "trial-mean features -> scaler -> PCA64 -> L2 (fit on train subjects)",
+  "selection": "best epoch by validation-subject balanced accuracy"
+}

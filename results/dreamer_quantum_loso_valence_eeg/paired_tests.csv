@@ -1,0 +1,5 @@
+comparison,mean_diff_accuracy,wilcoxon_p
+Quantum vs Classical MLP 64-2-2,-0.04508856682769727,0.10058894485176344
+Quantum vs Classical linear 64-2,-0.05072463768115942,0.05365239442280354
+Quantum vs Quantum frozen circuit,0.008051529790660232,0.6967084196526856
+Quantum vs LogReg (reference),-0.02657004830917875,0.3299951325177467
