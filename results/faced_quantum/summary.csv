@@ -1,0 +1,11 @@
+protocol,model,params,balanced_acc_mean,balanced_acc_std
+Cross-subject,Quantum 6q x 8L,110,0.5152439024390244,0.0047263887842042464
+Cross-subject,Classical MLP 64-2-2,136,0.5824299909665763,0.0033458745234934816
+Cross-subject,Classical linear 64-2,130,0.5879629629629629,0.002825202349412109
+Cross-subject,Quantum frozen circuit,14,0.5097109304426378,0.005102585152527109
+Cross-subject,LogReg (reference),65,0.5836720867208671,0.0
+Cross-subject + cross-clip,Quantum 6q x 8L,110,0.5020325203252033,0.009704363233904884
+Cross-subject + cross-clip,Classical MLP 64-2-2,136,0.526196928635953,0.001778231227193261
+Cross-subject + cross-clip,Classical linear 64-2,130,0.5287940379403794,0.002088216125667007
+Cross-subject + cross-clip,Quantum frozen circuit,14,0.5014679313459801,0.007751130217583806
+Cross-subject + cross-clip,LogReg (reference),65,0.5264227642276422,0.0

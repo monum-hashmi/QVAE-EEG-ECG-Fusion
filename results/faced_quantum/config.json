@@ -1,0 +1,17 @@
+{
+  "dir": "data/faced/EEG_Features/DE",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 40,
+  "jobs": 10,
+  "seed": 42,
+  "batch": 64,
+  "lr": 0.01,
+  "qubits": 6,
+  "layers": 8,
+  "val_subjects": 12,
+  "input": "DE trial mean -> scaler -> PCA64 -> L2"
+}

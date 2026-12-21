@@ -1,0 +1,9 @@
+protocol,comparison,mean_diff_accuracy,wilcoxon_p
+Cross-subject,Quantum vs Classical MLP 64-2-2,-0.06718608852755195,1.6169393842653162e-10
+Cross-subject,Quantum vs Classical linear 64-2,-0.07271906052393859,2.858133618946561e-12
+Cross-subject,Quantum vs Quantum frozen circuit,0.0055329719963866306,0.41316118485474684
+Cross-subject,Quantum vs LogReg (reference),-0.06842818428184283,1.8971034799516485e-10
+Cross-subject + cross-clip,Quantum vs Classical MLP 64-2-2,-0.02416440831074976,0.01162037543814812
+Cross-subject + cross-clip,Quantum vs Classical linear 64-2,-0.02676151761517614,0.006076834020753831
+Cross-subject + cross-clip,Quantum vs Quantum frozen circuit,0.0005645889792231403,0.9910911023372496
+Cross-subject + cross-clip,Quantum vs LogReg (reference),-0.024390243902439022,0.011531141047003679
