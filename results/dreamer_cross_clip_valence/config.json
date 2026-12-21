@@ -1,0 +1,28 @@
+{
+  "csv": "data/dreamer_features_v2/dreamer_v2_last60.csv",
+  "target": "valence",
+  "perms": 1000,
+  "jobs": 12,
+  "seed": 42,
+  "clip_folds": {
+    "17": 0,
+    "18": 1,
+    "13": 2,
+    "7": 0,
+    "11": 1,
+    "10": 2,
+    "8": 0,
+    "4": 1,
+    "1": 2,
+    "15": 0,
+    "6": 1,
+    "12": 2,
+    "3": 0,
+    "5": 1,
+    "16": 2,
+    "2": 0,
+    "14": 1,
+    "9": 2
+  },
+  "model": "LogisticRegression C=1 balanced, EEG log band power, trial mean"
+}
