@@ -1,0 +1,247 @@
+protocol,subject,accuracy
+Cross-subject,0,0.75
+Cross-subject,1,0.5
+Cross-subject,2,0.5833333333333334
+Cross-subject,3,0.5833333333333334
+Cross-subject,4,0.5833333333333334
+Cross-subject,5,0.5416666666666666
+Cross-subject,6,0.7916666666666666
+Cross-subject,7,0.5416666666666666
+Cross-subject,8,0.5
+Cross-subject,9,0.7083333333333334
+Cross-subject,10,0.5
+Cross-subject,11,0.7083333333333334
+Cross-subject,12,0.5833333333333334
+Cross-subject,13,0.6666666666666666
+Cross-subject,14,0.5416666666666666
+Cross-subject,15,0.4583333333333333
+Cross-subject,16,0.75
+Cross-subject,17,0.625
+Cross-subject,18,0.5
+Cross-subject,19,0.5416666666666666
+Cross-subject,20,0.5833333333333334
+Cross-subject,21,0.6666666666666666
+Cross-subject,22,0.5416666666666666
+Cross-subject,23,0.5
+Cross-subject,24,0.5833333333333334
+Cross-subject,25,0.4583333333333333
+Cross-subject,26,0.5833333333333334
+Cross-subject,27,0.7083333333333334
+Cross-subject,28,0.625
+Cross-subject,29,0.5416666666666666
+Cross-subject,30,0.375
+Cross-subject,31,0.5
+Cross-subject,32,0.7916666666666666
+Cross-subject,33,0.75
+Cross-subject,34,0.7083333333333334
+Cross-subject,35,0.6666666666666666
+Cross-subject,36,0.5416666666666666
+Cross-subject,37,0.5416666666666666
+Cross-subject,38,0.6666666666666666
+Cross-subject,39,0.625
+Cross-subject,40,0.7083333333333334
+Cross-subject,41,0.5
+Cross-subject,42,0.5833333333333334
+Cross-subject,43,0.75
+Cross-subject,44,0.625
+Cross-subject,45,0.625
+Cross-subject,46,0.4583333333333333
+Cross-subject,47,0.6666666666666666
+Cross-subject,48,0.5833333333333334
+Cross-subject,49,0.5
+Cross-subject,50,0.625
+Cross-subject,51,0.8333333333333334
+Cross-subject,52,0.5
+Cross-subject,53,0.5
+Cross-subject,54,0.625
+Cross-subject,55,0.625
+Cross-subject,56,0.5
+Cross-subject,57,0.7083333333333334
+Cross-subject,58,0.7083333333333334
+Cross-subject,59,0.6666666666666666
+Cross-subject,60,0.7083333333333334
+Cross-subject,61,0.6666666666666666
+Cross-subject,62,0.7083333333333334
+Cross-subject,63,0.625
+Cross-subject,64,0.7916666666666666
+Cross-subject,65,0.5833333333333334
+Cross-subject,66,0.4583333333333333
+Cross-subject,67,0.625
+Cross-subject,68,0.5
+Cross-subject,69,0.5416666666666666
+Cross-subject,70,0.6666666666666666
+Cross-subject,71,0.5
+Cross-subject,72,0.5833333333333334
+Cross-subject,73,0.6666666666666666
+Cross-subject,74,0.75
+Cross-subject,75,0.5833333333333334
+Cross-subject,76,0.7083333333333334
+Cross-subject,77,0.5416666666666666
+Cross-subject,78,0.5
+Cross-subject,79,0.5
+Cross-subject,80,0.5833333333333334
+Cross-subject,81,0.5833333333333334
+Cross-subject,82,0.8333333333333334
+Cross-subject,83,0.7083333333333334
+Cross-subject,84,0.5833333333333334
+Cross-subject,85,0.5
+Cross-subject,86,0.625
+Cross-subject,87,0.5
+Cross-subject,88,0.5833333333333334
+Cross-subject,89,0.625
+Cross-subject,90,0.5416666666666666
+Cross-subject,91,0.625
+Cross-subject,92,0.625
+Cross-subject,93,0.5416666666666666
+Cross-subject,94,0.5416666666666666
+Cross-subject,95,0.5416666666666666
+Cross-subject,96,0.625
+Cross-subject,97,0.5416666666666666
+Cross-subject,98,0.5833333333333334
+Cross-subject,99,0.625
+Cross-subject,100,0.5
+Cross-subject,101,0.5
+Cross-subject,102,0.5416666666666666
+Cross-subject,103,0.5416666666666666
+Cross-subject,104,0.5416666666666666
+Cross-subject,105,0.5
+Cross-subject,106,0.5
+Cross-subject,107,0.5833333333333334
+Cross-subject,108,0.4583333333333333
+Cross-subject,109,0.5
+Cross-subject,110,0.3333333333333333
+Cross-subject,111,0.5416666666666666
+Cross-subject,112,0.7083333333333334
+Cross-subject,113,0.5833333333333334
+Cross-subject,114,0.5
+Cross-subject,115,0.6666666666666666
+Cross-subject,116,0.5833333333333334
+Cross-subject,117,0.625
+Cross-subject,118,0.5
+Cross-subject,119,0.5416666666666666
+Cross-subject,120,0.5
+Cross-subject,121,0.5833333333333334
+Cross-subject,122,0.625
+Cross-subject + cross-clip,0,0.5833333333333334
+Cross-subject + cross-clip,1,0.4583333333333333
+Cross-subject + cross-clip,2,0.375
+Cross-subject + cross-clip,3,0.6666666666666666
+Cross-subject + cross-clip,4,0.5
+Cross-subject + cross-clip,5,0.5416666666666666
+Cross-subject + cross-clip,6,0.5416666666666666
+Cross-subject + cross-clip,7,0.4583333333333333
+Cross-subject + cross-clip,8,0.4583333333333333
+Cross-subject + cross-clip,9,0.5833333333333334
+Cross-subject + cross-clip,10,0.4166666666666667
+Cross-subject + cross-clip,11,0.6666666666666666
+Cross-subject + cross-clip,12,0.5
+Cross-subject + cross-clip,13,0.5416666666666666
+Cross-subject + cross-clip,14,0.5
+Cross-subject + cross-clip,15,0.3333333333333333
+Cross-subject + cross-clip,16,0.625
+Cross-subject + cross-clip,17,0.5416666666666666
+Cross-subject + cross-clip,18,0.5
+Cross-subject + cross-clip,19,0.5416666666666666
+Cross-subject + cross-clip,20,0.4583333333333333
+Cross-subject + cross-clip,21,0.625
+Cross-subject + cross-clip,22,0.625
+Cross-subject + cross-clip,23,0.5
+Cross-subject + cross-clip,24,0.375
+Cross-subject + cross-clip,25,0.3333333333333333
+Cross-subject + cross-clip,26,0.4583333333333333
+Cross-subject + cross-clip,27,0.4583333333333333
+Cross-subject + cross-clip,28,0.5833333333333334
+Cross-subject + cross-clip,29,0.4583333333333333
+Cross-subject + cross-clip,30,0.625
+Cross-subject + cross-clip,31,0.4583333333333333
+Cross-subject + cross-clip,32,0.6666666666666666
+Cross-subject + cross-clip,33,0.5416666666666666
+Cross-subject + cross-clip,34,0.5416666666666666
+Cross-subject + cross-clip,35,0.625
+Cross-subject + cross-clip,36,0.5416666666666666
+Cross-subject + cross-clip,37,0.5
+Cross-subject + cross-clip,38,0.5833333333333334
+Cross-subject + cross-clip,39,0.625
+Cross-subject + cross-clip,40,0.6666666666666666
+Cross-subject + cross-clip,41,0.3333333333333333
+Cross-subject + cross-clip,42,0.4166666666666667
+Cross-subject + cross-clip,43,0.375
+Cross-subject + cross-clip,44,0.5833333333333334
+Cross-subject + cross-clip,45,0.5
+Cross-subject + cross-clip,46,0.4583333333333333
+Cross-subject + cross-clip,47,0.4583333333333333
+Cross-subject + cross-clip,48,0.4166666666666667
+Cross-subject + cross-clip,49,0.4583333333333333
+Cross-subject + cross-clip,50,0.5416666666666666
+Cross-subject + cross-clip,51,0.625
+Cross-subject + cross-clip,52,0.4166666666666667
+Cross-subject + cross-clip,53,0.5416666666666666
+Cross-subject + cross-clip,54,0.375
+Cross-subject + cross-clip,55,0.5416666666666666
+Cross-subject + cross-clip,56,0.5
+Cross-subject + cross-clip,57,0.5
+Cross-subject + cross-clip,58,0.4583333333333333
+Cross-subject + cross-clip,59,0.5833333333333334
+Cross-subject + cross-clip,60,0.6666666666666666
+Cross-subject + cross-clip,61,0.4583333333333333
+Cross-subject + cross-clip,62,0.625
+Cross-subject + cross-clip,63,0.5416666666666666
+Cross-subject + cross-clip,64,0.7916666666666666
+Cross-subject + cross-clip,65,0.625
+Cross-subject + cross-clip,66,0.4166666666666667
+Cross-subject + cross-clip,67,0.625
+Cross-subject + cross-clip,68,0.4166666666666667
+Cross-subject + cross-clip,69,0.5
+Cross-subject + cross-clip,70,0.6666666666666666
+Cross-subject + cross-clip,71,0.3333333333333333
+Cross-subject + cross-clip,72,0.5833333333333334
+Cross-subject + cross-clip,73,0.5416666666666666
+Cross-subject + cross-clip,74,0.6666666666666666
+Cross-subject + cross-clip,75,0.5416666666666666
+Cross-subject + cross-clip,76,0.5833333333333334
+Cross-subject + cross-clip,77,0.5
+Cross-subject + cross-clip,78,0.4583333333333333
+Cross-subject + cross-clip,79,0.4583333333333333
+Cross-subject + cross-clip,80,0.5833333333333334
+Cross-subject + cross-clip,81,0.5833333333333334
+Cross-subject + cross-clip,82,0.6666666666666666
+Cross-subject + cross-clip,83,0.5833333333333334
+Cross-subject + cross-clip,84,0.4583333333333333
+Cross-subject + cross-clip,85,0.625
+Cross-subject + cross-clip,86,0.5416666666666666
+Cross-subject + cross-clip,87,0.5
+Cross-subject + cross-clip,88,0.5833333333333334
+Cross-subject + cross-clip,89,0.625
+Cross-subject + cross-clip,90,0.4583333333333333
+Cross-subject + cross-clip,91,0.5833333333333334
+Cross-subject + cross-clip,92,0.4166666666666667
+Cross-subject + cross-clip,93,0.5833333333333334
+Cross-subject + cross-clip,94,0.5416666666666666
+Cross-subject + cross-clip,95,0.5416666666666666
+Cross-subject + cross-clip,96,0.5
+Cross-subject + cross-clip,97,0.5416666666666666
+Cross-subject + cross-clip,98,0.4583333333333333
+Cross-subject + cross-clip,99,0.5416666666666666
+Cross-subject + cross-clip,100,0.5833333333333334
+Cross-subject + cross-clip,101,0.5833333333333334
+Cross-subject + cross-clip,102,0.4166666666666667
+Cross-subject + cross-clip,103,0.5416666666666666
+Cross-subject + cross-clip,104,0.625
+Cross-subject + cross-clip,105,0.5
+Cross-subject + cross-clip,106,0.5833333333333334
+Cross-subject + cross-clip,107,0.5833333333333334
+Cross-subject + cross-clip,108,0.4583333333333333
+Cross-subject + cross-clip,109,0.5
+Cross-subject + cross-clip,110,0.375
+Cross-subject + cross-clip,111,0.2916666666666667
+Cross-subject + cross-clip,112,0.5833333333333334
+Cross-subject + cross-clip,113,0.5833333333333334
+Cross-subject + cross-clip,114,0.5
+Cross-subject + cross-clip,115,0.375
+Cross-subject + cross-clip,116,0.5
+Cross-subject + cross-clip,117,0.5416666666666666
+Cross-subject + cross-clip,118,0.4583333333333333
+Cross-subject + cross-clip,119,0.5416666666666666
+Cross-subject + cross-clip,120,0.4583333333333333
+Cross-subject + cross-clip,121,0.5833333333333334
+Cross-subject + cross-clip,122,0.5416666666666666
