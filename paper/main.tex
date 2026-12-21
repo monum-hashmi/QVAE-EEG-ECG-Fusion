@@ -69,11 +69,40 @@ All code and result files are public (Section~\ref{sec:repro}).
 \section{Related Work}
 % ===========================================================================
 
-\textbf{EEG--ECG emotion recognition.} DREAMER~\cite{dreamer} provides 14-channel EEG and two-lead ECG from 23 participants watching 18 film clips, with self-rated valence, arousal and dominance. Because every participant watched the same clips, and window-level samples from one trial are strongly correlated, the choice of split decides what a reported number means.
+\subsection{Cross-subject EEG emotion recognition}
+DREAMER~\cite{dreamer} provides 14-channel EEG and two-lead ECG from 23 participants watching 18 film clips, with self-rated valence, arousal and dominance; its authors reported about 62\% accuracy for each dimension with an SVM~\cite{dreamer,liu2019dcca}. Later deep models report far higher figures on the same data, from 80.4\% valence accuracy under leave-one-subject-out evaluation~\cite{li2023mtlfusenet} to 99.7\% with subject-dependent 10-fold cross-validation~\cite{hua2026bradnet}. A review of recent work notes that many studies now claim 90--99\% accuracy~\cite{zhang2024challenges}. Such numbers are hard to compare because the evaluation protocol changes the task: on SEED, the same features gave 90.97\% within subjects but 64.82\% across subjects~\cite{li2018exploring}. Inter-subject variability is a central reason; the subject's influence on EEG can exceed that of the emotion itself~\cite{arevalillo2019combining}, which motivates per-subject normalisation schemes~\cite{fdez2021stratified}. FACED~\cite{faced} was released partly to provide enough participants (123) for cross-subject work.
 
-\textbf{Leakage and evaluation.} Kapoor and Narayanan~\cite{kapoor2023} catalogue leakage across 17 fields. For EEG, Brookshire et~al.~\cite{brookshire2024} show that segment-based holdout significantly overestimates performance on unseen subjects. Small test sets also produce wide error bars~\cite{varoquaux2018}, so chance-level comparisons need permutation tests~\cite{ojala2010}.
+\subsection{Evaluation pitfalls in EEG decoding}
+Kapoor and Narayanan~\cite{kapoor2023} catalogue data leakage across 17 fields. In EEG, splitting segments rather than subjects significantly overestimates performance on unseen people~\cite{brookshire2024}, and block designs let classifiers exploit slow temporal drift instead of the intended brain states~\cite{li2021perils}. Two recent studies address emotion benchmarks directly. Sadegh-Zadeh et~al.~\cite{sadegh2026threshold} show that, on DEAP and DREAMER, standard accuracy follows the arbitrary rating threshold rather than the signal, and that their leakage-controlled cross-subject spectral pipeline stays at chance in balanced accuracy. Xu and Plataniotis~\cite{xu2026stimulus} find that the identity of the stimulus is linearly recoverable from published cross-subject encoders at six to fifteen times chance. Small test sets add wide error bars~\cite{varoquaux2018}, so chance-level claims need permutation tests~\cite{ojala2010}.
 
-\textbf{Quantum classifiers.} Variational quantum circuits encode data into qubit states and train rotation angles~\cite{schuld2018}. A large benchmark found that out-of-the-box classical models outperformed popular quantum classifiers~\cite{bowles2024}. The base paper~\cite{base} reports a 6-qubit, 8-layer amplitude-encoded QVAE trained with quantum Wasserstein and Fisher-information losses, but no parameter-matched classical comparison.
+\subsection{Quantum machine learning for physiological signals}
+Variational quantum circuits encode data into qubit states and train rotation angles~\cite{schuld2018}. Hybrid quantum--classical models have been proposed for EEG emotion recognition, typically mapping band-power features to rotation or amplitude encodings~\cite{chandanwala2024hybrid,yoshida2026deepquantum}. Yoshida et~al.~\cite{yoshida2026deepquantum} report 79.6\% valence accuracy on DEAP with deep quantum features, against 77.0\% for a classical-only baseline, under a subject-dependent random split of one-second segments that, as they note, can place segments of the same trial in both training and test sets. The base paper~\cite{base} reports 97.8\% for a 6-qubit, 8-layer amplitude-encoded QVAE trained with quantum Wasserstein and Fisher-information losses, on unpaired EEG and ECG data without a parameter-matched classical comparison. A large benchmark of quantum classifiers found that out-of-the-box classical models outperform them~\cite{bowles2024}.
+
+\subsection{Positioning}
+Table~\ref{tab:related} contrasts representative results with their evaluation protocols. To our knowledge, no prior work has evaluated a published quantum EEG--ECG fusion model under subject- and clip-independent splits, or compared several quantum circuit designs against equally tuned classical models of the same size on more than one paired or large-scale dataset.
+
+\begin{table*}[t]
+\caption{Representative reported results and the evaluation protocols behind them (valence unless noted). Accuracy (Acc) and balanced accuracy (BA) are not directly comparable across rows.}
+\label{tab:related}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.6cm}p{2.5cm}p{2.5cm}p{3.6cm}p{4.6cm}}
+\toprule
+Study & Data (subjects) & Model & Evaluation protocol & Reported result \\
+\midrule
+Hua et al.~\cite{hua2026bradnet} & DREAMER (23) & Dual-branch attention network & Subject-dependent 10-fold & Acc 99.66\% \\
+Jabbar et al.~\cite{base} & Kaggle EEG (2) + MIT-BIH ECG, unpaired & Quantum VAE, 6 qubits & Random 70/15/15 split & Acc 97.8\% (3 classes) \\
+Li X. et al.~\cite{li2018exploring} & SEED (15) & Feature selection + classifiers & Within- vs cross-subject & Acc 90.97\% vs 64.82\% (3 classes) \\
+Li R. et al.~\cite{li2023mtlfusenet} & DREAMER (23) & Deep fusion, multi-task & Leave-one-subject-out & Acc 80.43\% \\
+Yoshida et al.~\cite{yoshida2026deepquantum} & DEAP (32) & Hybrid quantum--classical & Random 1-s segments, within subject & Acc 79.6\% (classical-only 77.0\%) \\
+Sadegh-Zadeh et al.~\cite{sadegh2026threshold} & DREAMER (23), DEAP (32) & Spectral features & Leakage-controlled cross-subject, permutations & DREAMER BA 49.7--50.7\%; none above chance \\
+Xu and Plataniotis~\cite{xu2026stimulus} & SEED and related & Contrastive cross-subject encoders & Representation probing & Stimulus identity 6--15$\times$ chance \\
+\midrule
+\textbf{This work} & DREAMER (23), FACED (123) & Linear, MLP, 3 quantum circuits & Unseen people; unseen people + clips; permutations & BA 57.9--59.2\%; 52.3--55.0\% with unseen clips; quantum $\le$ classical \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 % ===========================================================================
 \section{Data}
@@ -323,7 +352,7 @@ Classical MLP & PCA-6 & 74 & $54.3\pm0.3$ \\
 \section{Discussion}
 % ===========================================================================
 
-\textbf{Where the signal is.} Under honest evaluation, DREAMER and FACED both carry a modest cross-subject valence signal in EEG (58--59\%), and DREAMER none for arousal. Much of it, however, is tied to the specific clips: with unseen clips it shrinks to 52--55\%. Cross-subject EEG emotion results on datasets where everyone watches the same stimuli should therefore be read as an upper bound; clip-independent testing is needed before claiming that a model recognises emotion. Using the end of each clip mattered more than any model choice; one plausible reason is that emotional responses build over the clip, but we did not test this directly. Baseline correction removed useful EEG information while making ECG less person-specific.
+\textbf{Where the signal is.} Under honest evaluation, DREAMER and FACED both carry a modest cross-subject valence signal in EEG (58--59\%), and DREAMER none for arousal. Much of it, however, is tied to the specific clips: with unseen clips it shrinks to 52--55\%. Cross-subject EEG emotion results on datasets where everyone watches the same stimuli should therefore be read as an upper bound; clip-independent testing is needed before claiming that a model recognises emotion. Our DREAMER results are consistent with Sadegh-Zadeh et~al.~\cite{sadegh2026threshold}, who found no cross-subject signal with a different spectral pipeline: our first-22-s features were also not significant, the last-60-s signal is modest, and it loses significance once clips are unseen. Using the end of each clip mattered more than any model choice; one plausible reason is that emotional responses build over the clip, but we did not test this directly. Baseline correction removed useful EEG information while making ECG less person-specific.
 
 \textbf{Fusion.} ECG never improved on EEG alone, on either dataset or with any model. On paired data this agrees with our negative-control findings; on unpaired data, any apparent fusion gain must come from how samples were paired, as the label-matched control shows.
 
@@ -398,6 +427,42 @@ J. Chen, X. Wang, C. Huang, X. Hu, X. Shen, and D. Zhang, ``A large finer-graine
 
 \bibitem{holm1979}
 S. Holm, ``A simple sequentially rejective multiple test procedure,'' \textit{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+
+\bibitem{liu2019dcca}
+W. Liu, J.-L. Qiu, W.-L. Zheng, and B.-L. Lu, ``Multimodal emotion recognition using deep canonical correlation analysis,'' arXiv:1908.05349, 2019.
+
+\bibitem{li2023mtlfusenet}
+R. Li, C. Ren, Y. Ge, Q. Zhao, Y. Yang, Y. Shi, X. Zhang, and B. Hu, ``MTLFuseNet: A novel emotion recognition model based on deep latent feature fusion of EEG signals and multi-task learning,'' \textit{Knowl.-Based Syst.}, vol. 276, art. no. 110756, 2023.
+
+\bibitem{hua2026bradnet}
+C. Hua, H. Cao, Z. Li, and Z. Huang, ``A dual-branch network with brain region-constrained attention for EEG emotion recognition,'' \textit{Front. Neurosci.}, vol. 20, art. no. 1810609, 2026.
+
+\bibitem{zhang2024challenges}
+Z. Zhang, J. M. Fort, and L. Gim\'{e}nez Mateu, ``Mini review: Challenges in EEG emotion recognition,'' \textit{Front. Psychol.}, vol. 14, art. no. 1289816, 2024.
+
+\bibitem{li2018exploring}
+X. Li, D. Song, P. Zhang, Y. Zhang, Y. Hou, and B. Hu, ``Exploring EEG features in cross-subject emotion recognition,'' \textit{Front. Neurosci.}, vol. 12, art. no. 162, 2018.
+
+\bibitem{arevalillo2019combining}
+M. Arevalillo-Herr\'{a}ez, M. Cobos, S. Roger, and M. Garc\'{i}a-Pineda, ``Combining inter-subject modeling with a subject-based data transformation to improve affect recognition from EEG signals,'' \textit{Sensors}, vol. 19, no. 13, art. no. 2999, 2019.
+
+\bibitem{fdez2021stratified}
+J. Fdez, N. Guttenberg, O. Witkowski, and A. Pasquali, ``Cross-subject EEG-based emotion recognition through neural networks with stratified normalization,'' \textit{Front. Neurosci.}, vol. 15, art. no. 626277, 2021.
+
+\bibitem{li2021perils}
+R. Li, J. S. Johansen, H. Ahmed, T. V. Ilyevsky, R. B. Wilbur, H. M. Bharadwaj, and J. M. Siskind, ``The perils and pitfalls of block design for EEG classification experiments,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 43, no. 1, pp. 316--333, 2021.
+
+\bibitem{sadegh2026threshold}
+S.-A. Sadegh-Zadeh, S. Saadat, Z. Sadeghimanesh, O. Soleymani, T. Movahhedi, D. Jarchi, S. Sharvia, and K. Y. Chan, ``Standard accuracy tracks the labeling threshold, not the signal, in leakage-controlled spectral-feature analyses of DEAP and DREAMER,'' \textit{Front. Neuroinform.}, vol. 20, art. no. 1949195, 2026.
+
+\bibitem{xu2026stimulus}
+H. Xu and K. N. Plataniotis, ``How much of cross-subject EEG emotion recognition is stimulus memorization?'' arXiv:2610.28422, 2026.
+
+\bibitem{chandanwala2024hybrid}
+A. A. Chandanwala, S. Bhowmik, P. Chaudhury, and S. C. Pravin, ``Hybrid quantum deep learning model for emotion detection using raw EEG signal analysis,'' arXiv:2411.17715, 2024.
+
+\bibitem{yoshida2026deepquantum}
+R. Yoshida, K. Ono, K. Ohki, and T. Futagami, ``EEG-based emotion recognition using deep quantum features,'' \textit{J. Quantum Comput.}, vol. 8, no. 1, pp. 123--144, 2026.
 
 \bibitem{wilcoxon1945}
 F. Wilcoxon, ``Individual comparisons by ranking methods,'' \textit{Biometrics Bull.}, vol. 1, no. 6, pp. 80--83, 1945.
