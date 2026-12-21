@@ -1,0 +1,19 @@
+{
+  "dir": "data/faced/EEG_Features/DE",
+  "seeds": [
+    0,
+    1
+  ],
+  "epochs": 40,
+  "lrs": [
+    0.003,
+    0.01,
+    0.03
+  ],
+  "jobs": 10,
+  "seed": 42,
+  "batch": 64,
+  "val_subjects": 12,
+  "protocol": "P1 unseen people, 10 subject folds",
+  "selection": "best (lr, epoch) by validation balanced accuracy"
+}
