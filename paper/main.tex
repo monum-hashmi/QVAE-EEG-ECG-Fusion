@@ -35,7 +35,7 @@ University of Management and Technology, Lahore, Pakistan\\
 \maketitle
 
 \begin{abstract}
-A recent quantum variational autoencoder (QVAE) for ``brain--heart'' signal fusion reported 97.8\% accuracy by combining EEG and ECG recordings from different datasets and different people. We test whether quantum fusion survives leakage-controlled evaluation on three datasets. On the base paper's own public data, a random forest on EEG alone reaches 98.9\% without any quantum layer or ECG, and pairing ECG beats to emotion labels lets ECG from unrelated people ``predict'' emotion at 90.5\%. On DREAMER (paired EEG--ECG, 23 subjects), leave-one-subject-out evaluation with permutation tests gives a modest EEG valence signal (58.9\% balanced accuracy, $p=0.004$); ECG adds nothing, arousal is at chance, and five pre-registered label-free improvements fail to beat a linear baseline. On FACED (123 subjects) the cross-subject result replicates (59.2\%), but when test clips are also unseen it falls to 52.3\% on FACED and 55.0\% on DREAMER: much of the apparent signal reflects recognition of the clips all participants watched. Against parameter-matched classical models, the base paper's 6-qubit, 8-layer circuit is the weakest trained model on both datasets (DREAMER 52.6\% vs 58.1\%; FACED 51.5\% vs 58.8\%, $p<10^{-11}$) and no better than its own untrained version on FACED. The reported quantum brain--heart fusion gains are not supported.
+A recent quantum variational autoencoder (QVAE) for ``brain--heart'' signal fusion reported 97.8\% accuracy by combining EEG and ECG recordings from different datasets and different people. We test whether quantum fusion survives leakage-controlled evaluation on three datasets. On the base paper's own public data, a random forest on EEG alone reaches 98.9\% without any quantum layer or ECG, and pairing ECG beats to emotion labels lets ECG from unrelated people ``predict'' emotion at 90.5\%. On DREAMER (paired EEG--ECG, 23 subjects) and FACED (123 subjects), the test setup alone moves valence accuracy by about 30 points: 83--85\% when segments of the same person are split at random, 58--59\% for unseen people, and 52--55\% when the clips are also unseen. A model identifies which of 28 clips an unseen person is watching at 16.5\% (chance 3.6\%), showing that much of the cross-subject signal is clip recognition. ECG adds nothing, and five pre-registered label-free improvements do not beat a linear baseline. With an equal tuning budget, the base paper's amplitude-encoded 6-qubit circuit stays at chance (50.6\% vs 58.7\% for a classical model, $p<10^{-10}$); angle-encoded circuits match small classical models on the same six features but remain below the classical baseline. The reported quantum brain--heart fusion gains are not supported.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -59,6 +59,8 @@ This paper asks one question: \emph{does quantum EEG--ECG fusion improve emotion
 \item A re-evaluation of the base paper~\cite{base} on its own public data, with pairing controls that show how fusing unpaired datasets can manufacture accuracy.
 \item A comparison of the base paper's quantum circuit against parameter-matched classical models on two datasets (DREAMER and FACED, 146 subjects in total), with paired statistical tests.
 \item A replication on FACED (123 subjects) and an unseen-clip test on both datasets, showing that much of the cross-subject signal reflects stimulus recognition rather than generalisable emotion.
+\item A quantification of how evaluation choices inflate accuracy (random-segment vs unseen-person vs unseen-clip splits), a clip-identity decoding test, and a learning curve.
+\item A comparison of three quantum circuit designs against classical models on the same inputs under an equal tuning budget.
 \item A pre-registered test of five label-free improvements (per-subject normalisation, valence-specific features, nonlinear models), none of which beat a linear baseline.
 \end{itemize}
 All code and result files are public (Section~\ref{sec:repro}).
@@ -125,6 +127,7 @@ Inputs are last-60-s features averaged per trial (EEG only, or EEG plus baseline
 \subsection{Pre-registered improvements and unseen-clip tests}
 Before running, we committed to the public repository a fixed list of five variants on DREAMER trial-level features: (A) the reference logistic regression; (B) per-subject z-scoring with each subject's own unlabelled trials, a label-free transductive adaptation; (C) B plus frontal asymmetry (four left--right pairs $\times$ five bands) and log relative band power; (D) C with an RBF SVM; (E) C with gradient boosting. All use fixed default settings. Each variant gets 1{,}000 permutations (200 for E, a declared change made for run time before E's result was seen) with Holm correction~\cite{holm1979}.
 The unseen-clip protocol holds out the test subjects \emph{and} a fold of clips, so the model never sees the test clips in training. On DREAMER we use LOSO $\times$ 3 random clip folds of 6 clips; on FACED, 10 subject folds $\times$ 4 clip folds (3 negative + 3 positive clips each). FACED's cross-subject protocol uses the same 10 subject folds without clip folds.
+Three further analyses were committed before running. (i) Clip identity: 28-way classification of which clip an unseen FACED participant is watching (same 10 subject folds; chance 1/28; 100 within-subject permutations). (ii) Learning curve: FACED valence accuracy with 5--110 training subjects (5 random draws per size) under both protocols. (iii) Same-person models: one model per participant, trained either on a random 70\% of that person's segments (1-s FACED segments, 4-s DREAMER windows with 50\% overlap; the leaky setup common in the literature) or on that person's other clips only.
 For the quantum comparison on FACED, the models and input pipeline match Experiment B; 12 training subjects form the validation set, training runs for 40 epochs (batch 64) with 3 seeds, and paired tests run across the 123 subjects.
 
 % ===========================================================================
@@ -241,6 +244,36 @@ Quantum 6q $\times$ 8L & 110 & $52.6\pm1.3$ & $52.6\pm2.5$ \\
 \label{fig:expb}
 \end{figure}
 
+\subsection{How much does the test setup inflate accuracy?}
+About 30 points (Table~\ref{tab:protocols}). Splitting a person's segments at random, as in many published studies including the base paper, gives 83--85\% balanced accuracy on both datasets. The same model family reaches 58--59\% on unseen people and 52--55\% when the clips are also unseen. Within one person, unseen FACED clips are still recognised at 70.0\%, so emotional responses transfer across clips within a person far better than across people. On DREAMER this within-person test is at chance (47.6\%), likely because each participant offers only about 12 labelled training clips.
+
+\begin{table}[t]
+\caption{Valence balanced accuracy (\%) by evaluation setup, logistic regression}
+\label{tab:protocols}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Test setup & DREAMER & FACED \\
+\midrule
+Same person, random segments (leaky) & 83.1 & 85.0 \\
+Same person, unseen clips & 47.6 & 70.0 \\
+Unseen people & 57.9 & 59.2 \\
+Unseen people and unseen clips & 55.0 & 52.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further results point to clip recognition. First, a model identifies which of FACED's 28 clips an unseen person is watching with 16.5\% accuracy, 4.6 times chance (3.6\%; $p=0.0099$, the minimum with 100 permutations). Second, the learning curve (Fig.~\ref{fig:curve}) shows that more training subjects help on unseen people (53.4\% with 5 subjects to 59.2\% with about 110) but barely help on unseen clips (50.5\% to 52.3\%): more data improves recognition of the known clips, not generalisation to new ones.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_learning_curve.png}
+\caption{FACED valence, balanced accuracy vs number of training subjects (mean $\pm$ s.d. over 5 draws). Dashed line: chance.}
+\label{fig:curve}
+\end{figure}
+
 \subsection{Experiment B on FACED}
 With 123 subjects the picture is unambiguous (Table~\ref{tab:faced}). Under the cross-subject protocol the quantum circuit reaches 51.5\% BA against 58.8\% for the classical linear model, a paired per-subject gap of 7.3 points ($p=2.9\times10^{-12}$), and it does not differ from its own frozen version (+0.6 points, $p=0.41$). With unseen clips every model falls towards chance, and the circuit remains below the classical models (2.7 points below the linear model, $p=0.006$).
 
@@ -263,6 +296,29 @@ Quantum 6q $\times$ 8L & 110 & $51.5\pm0.5$ & $50.2\pm1.0$ \\
 \end{tabular}
 \end{table}
 
+\subsection{Equal tuning budget and other circuit designs}
+Table~\ref{tab:tuned} gives every model the same budget (learning rate in \{0.003, 0.01, 0.03\}, up to 40 epochs, chosen on validation subjects only; 2 seeds). Tuning does not rescue the base paper's amplitude-encoded circuit: it stays at 50.6\%, 8.1 points below the classical linear model on the same input ($p=3.1\times10^{-11}$). Two angle-encoded designs do better. On the same six PCA features, the angle-encoded circuit exceeds a small classical MLP by 1.4 points ($p=0.027$; Holm-adjusted over the four comparisons, $p=0.053$), and data re-uploading ties it ($p=0.83$). Every six-feature model, quantum or classical, stays below the classical model that uses 64 features: with six qubits, the input bottleneck rather than the circuit limits accuracy.
+
+\begin{table}[t]
+\caption{FACED, unseen people, equal tuning budget: balanced accuracy (\%), mean $\pm$ s.d. over 2 seeds}
+\label{tab:tuned}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+Model & Input & Params & BA \\
+\midrule
+Classical linear & PCA-64 & 130 & $58.7\pm0.1$ \\
+Classical MLP & PCA-64 & 136 & $57.9\pm0.6$ \\
+Quantum, amplitude (base) & PCA-64 & 110 & $50.6\pm0.5$ \\
+Quantum, angle encoding & PCA-6 & 110 & $55.7\pm0.5$ \\
+Quantum, re-uploading & PCA-6 & 62 & $54.4\pm0.2$ \\
+Classical MLP & PCA-6 & 74 & $54.3\pm0.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 % ===========================================================================
 \section{Discussion}
 % ===========================================================================
@@ -271,15 +327,15 @@ Quantum 6q $\times$ 8L & 110 & $51.5\pm0.5$ & $50.2\pm1.0$ \\
 
 \textbf{Fusion.} ECG never improved on EEG alone, on either dataset or with any model. On paired data this agrees with our negative-control findings; on unpaired data, any apparent fusion gain must come from how samples were paired, as the label-matched control shows.
 
-\textbf{Quantum layer.} On the base paper's data the trained circuit learned useful structure but stayed below a classical model of the same size. On DREAMER and FACED it was the weakest trained model, and on FACED training gave no benefit over untrained weights. This matches broader benchmarks~\cite{bowles2024}. Our results concern this circuit and input pipeline; they do not show that quantum models cannot help in general.
+\textbf{Quantum layer.} On the base paper's data the trained circuit learned useful structure but stayed below a classical model of the same size. On DREAMER and FACED it was the weakest trained model, on FACED training gave no benefit over untrained weights, and an equal tuning budget did not change this. Angle-encoded circuits fared better and matched classical models of the same size on the same six features, but no quantum design approached the classical baseline that uses more features. The failure of the published design is therefore specific to its amplitude encoding, while the absence of a quantum advantage is general across the designs we tested. This matches broader benchmarks~\cite{bowles2024}. Our results concern this circuit and input pipeline; they do not show that quantum models cannot help in general.
 
-\textbf{Limitations.} (i) Experiment B uses untuned hyperparameters shared by all models; with 10 seeds the quantum--linear gap is significant for EEG ($p=0.031$) but borderline for EEG+ECG ($p=0.052$), and the Wilcoxon tests are not corrected for multiplicity. (ii) We re-implement the base paper's circuit, not its full autoencoder and losses, and our MIT-BIH input differs from theirs. (iii) Our unseen-clip folds are small (6 DREAMER and 6 FACED clips per fold), and FACED labels follow clip category rather than self-report. (iv) Our ECG features come from 4-s windows holding only a few heartbeats, which may explain why ECG failed for arousal. (v) The last-60-s segment was chosen after seeing the first-22-s result; it is a common choice in the field but was not pre-registered. (vi) FACED has no ECG, so it tests the EEG and quantum claims but not fusion; the FACED quantum comparison uses 3 seeds and 40 epochs.
+\textbf{Limitations.} (i) Experiment B uses untuned hyperparameters shared by all models; with 10 seeds the quantum--linear gap is significant for EEG ($p=0.031$) but borderline for EEG+ECG ($p=0.052$), and the Wilcoxon tests are not corrected for multiplicity. (ii) We re-implement the base paper's circuit, not its full autoencoder and losses, and our MIT-BIH input differs from theirs. (iii) Our unseen-clip folds are small (6 DREAMER and 6 FACED clips per fold), and FACED labels follow clip category rather than self-report. (iv) Our ECG features come from 4-s windows holding only a few heartbeats, which may explain why ECG failed for arousal. (v) The last-60-s segment was chosen after seeing the first-22-s result; it is a common choice in the field but was not pre-registered. (vi) FACED has no ECG, so it tests the EEG and quantum claims but not fusion; the FACED quantum comparisons use 2--3 seeds, at most 40 epochs and the unseen-people protocol for tuning. (vii) Same-person DREAMER results rest on about 12 training clips per person.
 
 % ===========================================================================
 \section{Conclusion}
 % ===========================================================================
 
-The 97.8\% reported for quantum brain--heart fusion~\cite{base} is matched by a classical random forest on EEG alone, and its unpaired EEG--ECG design cannot measure brain--heart coupling. On two datasets with 146 subjects, leakage-controlled evaluation finds a modest EEG valence signal (58--59\%) that shrinks to 52--55\% when test clips are unseen; ECG adds nothing, label-free improvements do not help, and the base paper's quantum circuit is the weakest trained model, 5--7 points below parameter-matched classical models. We recommend subject- and clip-independent splits, trial-level scoring, permutation tests and parameter-matched classical controls as a minimum standard for quantum physiological-signal studies.
+The 97.8\% reported for quantum brain--heart fusion~\cite{base} is matched by a classical random forest on EEG alone, and its unpaired EEG--ECG design cannot measure brain--heart coupling. Across two datasets and 146 subjects, the evaluation setup alone shifts valence accuracy by about 30 points, from 83--85\% for random same-person splits to 52--55\% for unseen people and clips, and much of the remaining cross-subject signal reflects clip recognition. ECG adds nothing, label-free improvements do not help, and the base paper's quantum circuit performs at chance even when tuned; other circuit designs match small classical models but show no quantum advantage. We recommend subject- and clip-independent splits, trial-level scoring, permutation tests and parameter-matched, equally tuned classical controls as a minimum standard for quantum physiological-signal studies.
 
 \section{Reproducibility}
 \label{sec:repro}

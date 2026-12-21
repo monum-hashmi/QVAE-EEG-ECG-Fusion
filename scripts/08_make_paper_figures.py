@@ -175,3 +175,30 @@ ax.set_axisbelow(True)
 ax.legend(loc="upper right", frameon=False, fontsize=7, handletextpad=0.3, ncol=2,
           bbox_to_anchor=(1.0, 1.02))
 save(fig, "fig_cross_clip")
+
+# ------------------------------------------------------------------
+# Fig. 5 - FACED learning curve
+# ------------------------------------------------------------------
+lc = pd.read_csv(RES / "protocol_analyses" / "learning_curve.csv")
+fig, ax = plt.subplots(figsize=(3.45, 1.9))
+for proto, col, mk in [("Unseen people", BLUE, "o"), ("Unseen people + clips", ORANGE, "s")]:
+    d = lc[lc.protocol == proto].copy()
+    d["n"] = d.n_train_subjects.replace({"all": "110"}).astype(int)
+    m = d.groupby("n").balanced_accuracy.agg(["mean", "std"]).fillna(0)
+    ax.errorbar(m.index, m["mean"], yerr=m["std"], color=col, marker=mk, ms=4, lw=1.6,
+                capsize=0, mec="white", mew=0.8, label=proto)
+    ax.text(m.index[-1] + 4, m["mean"].iloc[-1], f"{100 * m['mean'].iloc[-1]:.1f}%",
+            va="center", fontsize=7, color=INK)
+ax.axhline(0.5, color=INK2, lw=0.8, ls=(0, (3, 2)))
+ax.set_xscale("log")
+ax.minorticks_off()
+ax.set_xticks([5, 10, 20, 40, 80, 110])
+ax.set_xticklabels(["5", "10", "20", "40", "80", "all"])
+ax.set_xlim(4, 150)
+ax.set_ylim(0.48, 0.62)
+ax.set_xlabel("Training subjects")
+ax.set_ylabel("Balanced accuracy")
+ax.grid(axis="y", color=GRID, lw=0.5)
+ax.set_axisbelow(True)
+ax.legend(loc="upper left", frameon=False, fontsize=7)
+save(fig, "fig_learning_curve")
