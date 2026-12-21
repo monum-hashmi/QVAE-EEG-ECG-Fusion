@@ -1,0 +1,6 @@
+analysis,dataset,metric,value,chance,null_mean,perm_p,sd,n_subjects
+"Clip identity (28-way), unseen people",FACED,accuracy,0.16521486643437863,0.03571428571428571,0.03535714285714286,0.009900990099009901,,
+"Same person, random segments (leaky)",FACED,balanced accuracy (mean over subjects),0.8498193315266486,,,,0.07424125391890511,
+"Same person, unseen clips",FACED,balanced accuracy (mean over subjects),0.7002032520325202,,,,0.1394290178198253,
+"Same person, random windows (leaky)",DREAMER,balanced accuracy (mean over subjects),0.8309617114072011,,,,0.07413316697607003,23.0
+"Same person, unseen clips",DREAMER,balanced accuracy (mean over subjects),0.4761843229234535,,,,0.15857597172268292,23.0

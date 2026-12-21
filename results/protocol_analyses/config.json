@@ -1,0 +1,9 @@
+{
+  "faced_dir": "data/faced/EEG_Features/DE",
+  "dreamer_csv": "data/dreamer_features_v2/dreamer_v2_last60.csv",
+  "perms": 100,
+  "jobs": 12,
+  "seed": 42,
+  "model": "LogisticRegression C=1 balanced",
+  "faced_folds": "same 10 subject folds and 4 clip folds as faced_signal_check.py"
+}
