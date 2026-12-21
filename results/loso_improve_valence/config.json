@@ -1,0 +1,35 @@
+{
+  "csv": "data/dreamer_features_v2/dreamer_v2_last60.csv",
+  "target": "valence",
+  "perms": 1000,
+  "jobs": 12,
+  "perms_slow": 200,
+  "seed": 42,
+  "deviation": "variant E uses perms_slow permutations",
+  "level": "trial-mean",
+  "pairs": [
+    [
+      0,
+      13
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      3,
+      10
+    ]
+  ],
+  "variants": [
+    "A Reference (global scaler, LogReg)",
+    "B Subject-z (LogReg)",
+    "C Subject-z + asymmetry + relative power (LogReg)",
+    "D C features + SVM",
+    "E C features + gradient boosting"
+  ]
+}
