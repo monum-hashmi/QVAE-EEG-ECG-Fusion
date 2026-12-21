@@ -18,6 +18,10 @@ PRE-REGISTERED PLAN (fixed before running; commit this file BEFORE running):
   Every model: fixed settings, class-balanced, no test-subject choices.
   Metrics: balanced accuracy over 414 trials, AUROC, 95% subject-bootstrap CI.
   Chance: 1000 within-subject label permutations per variant.
+  DEVIATION (documented, decided before seeing E's result): variant E is far
+  slower (gradient boosting), so it uses --perms_slow permutations (default 200)
+  instead of 1000; its p-value resolution is therefore 1/201. Its model and
+  every other setting are unchanged. Results are saved after every variant.
   Multiplicity: Holm correction over the five permutation p-values.
   Paired test vs A: Wilcoxon on per-subject accuracy (B-E vs A).
   Arousal is run as a secondary analysis with the same five variants.
@@ -49,6 +53,7 @@ ap.add_argument("--csv", default="data/dreamer_features_v2/dreamer_v2_last60.csv
 ap.add_argument("--target", default="valence", choices=["valence", "arousal"])
 ap.add_argument("--perms", type=int, default=1000)
 ap.add_argument("--jobs", type=int, default=12)
+ap.add_argument("--perms_slow", type=int, default=200)
 args = ap.parse_args()
 OUT = f"results/loso_improve_{args.target}"
 SEED = 42
@@ -67,6 +72,7 @@ for c in eeg_cols:
         colmap[(int(m.group(1)), m.group(2))] = c
 assert len(colmap) == 70, f"expected 70 channel-band columns, found {len(colmap)}"
 
+df = df[["subject_id", "trial_id", f"score_{args.target}"] + eeg_cols].copy()
 df["score"] = df[f"score_{args.target}"]
 t = df.groupby(["subject_id", "trial_id"])[eeg_cols + ["score"]].mean().reset_index()
 y = (t["score"].values > 3).astype(int)
@@ -158,13 +164,16 @@ for name, (X, _, kind) in VARIANTS.items():
     st = time.time()
     s = loso(X, y, kind)
     real = ba(y, s)
+    labels_used = perm_labels[:args.perms_slow] if kind == "gbm" else perm_labels
     null = Parallel(n_jobs=args.jobs)(delayed(lambda yp: ba(yp, loso(X, yp, kind)))(yp)
-                                      for yp in perm_labels)
+                                      for yp in labels_used)
     p = (1 + np.sum(np.array(null) >= real)) / (1 + len(null))
     lo, hi = boot_ci(s, np.random.default_rng(SEED))
     per_subj[name] = np.array([accuracy_score(y[g == k], s[g == k] > 0) for k in subjects])
     rows.append({"variant": name, "balanced_accuracy": real, "ci_low": lo, "ci_high": hi,
-                 "auroc": roc_auc_score(y, s), "perm_p": p, "null_mean": np.mean(null)})
+                 "auroc": roc_auc_score(y, s), "perm_p": p, "null_mean": np.mean(null),
+                 "n_perms": len(null)})
+    pd.DataFrame(rows).to_csv(f"{OUT}/summary_partial.csv", index=False)
     print(f"{name:55s} BA {real:.3f} [{lo:.3f}-{hi:.3f}] AUROC {rows[-1]['auroc']:.3f} "
           f"p={p:.4f} ({time.time() - st:.0f}s)", flush=True)
 
@@ -183,7 +192,7 @@ res["vs_A_wilcoxon_p"] = [np.nan if n == ref or np.all(per_subj[n] == per_subj[r
 res.to_csv(f"{OUT}/summary.csv", index=False)
 pd.DataFrame({"subject": subjects, **per_subj}).to_csv(f"{OUT}/per_subject.csv", index=False)
 with open(f"{OUT}/config.json", "w") as f:
-    json.dump({**vars(args), "seed": SEED, "level": "trial-mean", "pairs": PAIRS,
+    json.dump({**vars(args), "seed": SEED, "deviation": "variant E uses perms_slow permutations", "level": "trial-mean", "pairs": PAIRS,
                "variants": list(VARIANTS)}, f, indent=2)
 print("\n" + res.round(4).to_string(index=False))
 print(f"Total {(time.time() - t0) / 60:.1f} min -> {OUT}/")
